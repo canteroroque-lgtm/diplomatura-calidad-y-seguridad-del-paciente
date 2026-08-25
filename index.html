@@ -1654,6 +1654,7 @@ const initials=n=>n.replace(/^(Lic\.|Dr\.|Dra\.|Mg\.|Enf\.|Proc\.)\s*/,'').trim(
         (p.mods&&p.mods.length?'<div class="pers-mods">'+p.mods.map(m=>'<span class="pers-m">'+(m==='TFI'?'TFI':'Módulo '+esc(m))+'</span>').join('')+'</div>':'')+
         '</div></article>').join('')+'</div></div>';
   }).join('');
+  host.querySelectorAll('.fu').forEach(el=>el.classList.add('on'));
 })();
 
 /* ── FAQ + datos estructurados FAQPage ── */
@@ -1663,6 +1664,7 @@ const initials=n=>n.replace(/^(Lic\.|Dr\.|Dra\.|Mg\.|Enf\.|Proc\.)\s*/,'').trim(
     '<span class="faq-q__t">'+esc(f.q)+'</span><span class="faq-ico" aria-hidden="true">'+
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'+
     '</span></summary><div class="faq-a"><p>'+esc(f.a)+'</p></div></details>').join('');
+  host.querySelectorAll('.fu').forEach(el=>el.classList.add('on'));
   const ld=document.createElement('script');ld.type='application/ld+json';
   ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",
     mainEntity:DIPLO.faq.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))});
