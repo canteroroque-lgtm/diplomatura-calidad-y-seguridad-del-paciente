@@ -148,6 +148,40 @@ footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 footer img{width:72px;height:72px;border-radius:50%;background:#fff}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* v3: charts */
+.row{padding:7px 10px;margin:4px -10px;border-radius:12px;transition:background .2s}
+.row:hover{background:color-mix(in srgb,var(--teal2) 9%,transparent)}
+.row .t span{display:flex;align-items:center;gap:8px}
+.row .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.trk{height:18px}
+.fill{background:linear-gradient(90deg,var(--c,var(--navy)),color-mix(in srgb,var(--c,#0997b3) 45%,#22d3ee));position:relative;overflow:hidden}
+.fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-110%);animation:sh 1.6s 1.1s ease-out 1}
+@keyframes sh{to{transform:translateX(110%)}}
+.fstep .blk{box-shadow:0 6px 16px -8px rgba(4,38,77,.55);position:relative;overflow:hidden}
+.fstep .blk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:translateX(-110%);animation:sh 1.8s 1.2s ease-out 1}
+.rings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:600px){.rings{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ring{text-align:center;font-size:13px;color:var(--ink2);line-height:1.3}
+.ring svg{width:100%;max-width:112px;display:block;margin:0 auto 6px;overflow:visible}
+.ring b{display:block;color:var(--ink);font-size:13.5px}
+.arc{transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.donut .arc{cursor:pointer}
+.lg{cursor:default;border-radius:8px;padding:2px 4px;transition:background .2s}
+.lg:hover{background:color-mix(in srgb,var(--teal2) 10%,transparent)}
+.cols{background:repeating-linear-gradient(to top,color-mix(in srgb,var(--line) 70%,transparent) 0 1px,transparent 1px 49px);border-radius:4px}
+.col .b{box-shadow:0 8px 18px -10px rgba(4,38,77,.6)}
+.col.top .b{background:linear-gradient(#22d3ee,#0997b3)}
+.col .b em{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:700 13px var(--num);color:#fff;font-style:normal}
+.col:hover .b{filter:brightness(1.12)}
+.waffle{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:12px 0 16px}
+.waffle i{aspect-ratio:1;border-radius:5px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1) var(--d),opacity .2s}
+.rv.in .waffle i{transform:none}
+.tg{transition:opacity .25s,background .25s,transform .25s}
+.tg.on{background:#0997b3;border-color:#fff;transform:translate(-50%,-125%) scale(1.12)}
+.tg.on b{color:#fff}
+@media(max-width:600px){.tg{font-size:11px;padding:3px 7px}.tg b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.waffle i{transform:none}.fill::after,.fstep .blk::after{display:none}}
 </style>
 </head>
 <body>
@@ -169,29 +203,29 @@ footer img{width:72px;height:72px;border-radius:50%;background:#fff}
    <h1>65 profesionales de la salud aprobaron su <em>proyecto de mejora</em> aplicado al propio servicio</h1>
    <p class="lead">Seis módulos virtuales, 234 horas y 52 trabajos finales que abordan cinco de las seis metas internacionales de seguridad del paciente, en nueve localidades de Santa Cruz.</p>
    <div class="kpis" id="kpis">
-    <button class="kpi" data-i="2"><b>102</b><span>personas admitidas</span></button>
-    <button class="kpi" data-i="3"><b>69</b><span>iniciaron la cursada</span></button>
-    <button class="kpi" data-i="4"><b>94 %</b><span>aprobó el TFI</span></button>
+    <button class="kpi" data-i="2"><b>101</b><span>personas admitidas</span></button>
+    <button class="kpi" data-i="3"><b>68</b><span>iniciaron la cursada</span></button>
+    <button class="kpi" data-i="4"><b>96 %</b><span>aprobó el TFI</span></button>
     <button class="kpi" data-i="5"><b>52</b><span>proyectos de mejora</span></button>
    </div>
   </div>
-  <div class="stage" id="stage" aria-label="Torre 3D con el recorrido de la cohorte: 108 respuestas, 104 inscriptos, 102 admitidos, 69 iniciaron, 65 aprobaron el TFI y 52 proyectos">
+  <div class="stage" id="stage" aria-label="Torre 3D con el recorrido de la cohorte: 108 respuestas, 104 inscriptos, 101 admitidos, 68 iniciaron, 65 aprobaron el TFI y 52 proyectos">
    <canvas id="cv"></canvas><div class="tags" id="tags"></div>
-   <span class="hint">Arrastrá para girar · tocá una cifra para resaltarla</span>
+   <span class="hint">Arrastrá para girar · tocá una columna o una cifra</span>
   </div>
  </div>
 </section>
 
 <section id="convocatoria">
  <div class="wrap">
-  <div class="head rv"><h2>Seis días de inscripción, 102 personas admitidas</h2>
+  <div class="head rv"><h2>Seis días de inscripción, 101 personas admitidas</h2>
    <p>Del formulario de inscripción (19 al 24 de junio de 2026) a la aprobación del Trabajo Final Integrador. Se excluyeron las solicitudes no admitidas.</p></div>
   <div class="grid2">
    <div class="card rv"><h3>Recorrido de la cohorte</h3><div class="fun" id="funnel"></div></div>
-   <div class="card rv"><h3>Institución de las personas admitidas</h3>
-    <div class="seg" id="segInst"><button class="on" data-k="a">Admitidas (102)</button><button data-k="s">Iniciaron (63)</button></div>
-    <div id="inst"></div>
-    <p class="note">El 62 % de las personas admitidas por formulario comenzó a cursar; a ellas se sumaron 6 incorporadas luego.</p></div>
+   <div class="card rv"><h3>¿De dónde son los cursantes?</h3>
+    <p class="note" style="margin-top:0">Localidad de 67 cursantes · cada cuadro es una persona</p>
+    <div id="loc"></div>
+    <p class="note">Diez localidades de Santa Cruz: la Diplomatura llegó a hospitales y centros de salud de toda la provincia.</p></div>
   </div>
  </div>
 </section>
@@ -199,12 +233,12 @@ footer img{width:72px;height:72px;border-radius:50%;background:#fff}
 <section id="cursada" class="alt">
  <div class="wrap">
   <div class="head rv"><h2>Nueve de cada diez sostuvieron la cursada hasta el final</h2>
-   <p>Aprobación por instancia sobre las 69 personas que iniciaron, y edad estimada de cursantes e inscriptos.</p></div>
+   <p>Aprobación por instancia sobre las 68 personas que iniciaron, y edad estimada de cursantes e inscriptos.</p></div>
   <div class="grid2">
-   <div class="card rv"><h3>Aprobación por módulo</h3><div id="mods"></div>
+   <div class="card rv"><h3>Aprobación por módulo</h3><p class="note" style="margin-top:0">Sobre las 68 personas que iniciaron la cursada</p><div id="mods"></div>
     <p class="note">64 cursantes tienen todas las instancias aprobadas; una persona aprobó el TFI y adeuda un trabajo de módulo.</p></div>
    <div class="card rv"><h3>Edad estimada</h3>
-    <div class="seg" id="segAge"><button class="on" data-k="c">Cursantes (67)</button><button data-k="i">Admitidos (99)</button></div>
+    <div class="seg" id="segAge"><button class="on" data-k="c">Cursantes (66)</button><button data-k="i">Admitidos (98)</button></div>
     <div class="cols" id="ages"></div><div class="xl"><div>20 a 29</div><div>30 a 39</div><div>40 a 49</div><div>50 o más</div></div>
     <p class="note" id="ageNote"></p></div>
   </div>
@@ -214,7 +248,7 @@ footer img{width:72px;height:72px;border-radius:50%;background:#fff}
 <section id="perfil">
  <div class="wrap">
   <div class="head rv"><h2>Un aula interdisciplinaria, con Enfermería como columna vertebral</h2>
-   <p>Profesión y nivel de formación de 64 de 69 cursantes con dato documentado, e institución de 68 cursantes (respuesta múltiple).</p></div>
+   <p>Profesión y nivel de formación de 64 de 68 cursantes con dato documentado, e institución de los 68 cursantes (respuesta múltiple).</p></div>
   <div class="grid3">
    <div class="card rv"><h3>Profesión</h3><div id="prof"></div><p class="note">Otras disciplinas: bioquímica, laboratorio, higiene y seguridad, kinesiología, fonoaudiología, nutrición, instrumentación y gestión social.</p></div>
    <div class="card rv"><h3>Nivel de formación</h3><div class="donut" id="lvl"></div></div>
@@ -276,9 +310,9 @@ footer img{width:72px;height:72px;border-radius:50%;background:#fff}
   <div class="grid2">
    <div class="card rv"><ul class="ul">
     <li><b>Fuentes:</b> planilla de seguimiento (diciembre 2026), formulario de inscripción, legajos de alumnos incorporados y los Trabajos Finales presentados.</li>
-    <li><b>Inscripción:</b> 108 respuestas, 104 personas únicas y 102 admitidas; se excluyeron las solicitudes no admitidas.</li>
+    <li><b>Inscripción:</b> 108 respuestas, 104 personas únicas y 101 admitidas; se excluyeron las solicitudes no admitidas.</li>
     <li><b>Edad:</b> estimada a partir del número de documento (margen de ± 2 años).</li>
-    <li><b>Profesión y nivel:</b> tomados del título adjunto, de la carátula del TFI y de la revisión de la coordinación (17/12/2026); hay dato para 64 de 69 cursantes. Institución: inscripción o, si faltaba, TFI; 68 con dato.</li></ul></div>
+    <li><b>Profesión y nivel:</b> tomados del título adjunto, de la carátula del TFI y de la revisión de la coordinación (17/12/2026); hay dato para 64 de 68 cursantes. Institución: inscripción o, si faltaba, TFI, para los 68 cursantes.</li></ul></div>
    <div class="card rv"><ul class="ul">
     <li><b>Trabajos finales:</b> 52 únicos tras depurar duplicados; temática asignada por título y objetivo.</li>
     <li><b>Privacidad:</b> sólo datos agregados de cursantes, sin nombres, documentos ni correos. Las categorías con menos de 5 casos se agrupan.</li>
@@ -300,41 +334,47 @@ const $=id=>document.getElementById(id);
 $('logo2').src=$('logo').src;
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const pct=(n,t)=>Math.round(n/t*100);
-const rowsHTML=(rows,total,sub)=>rows.map(r=>`<div class="row"><div class="t"><span>${r[0]}</span><b>${r[1]}${total?` · ${pct(r[1],total)} %`:''}</b></div><div class="trk"><div class="fill" data-w="${(r[1]/(total||r[2]))*100}"></div></div>${r[3]?`<small>${r[3]}</small>`:''}</div>`).join('');
+const PAL=['#0b4f8a','#0b7fa8','#0997b3','#5aa0d6','#8ab4ed'];
+const rowsHTML=(rows,total)=>rows.map((r,i)=>`<div class="row" style="--c:${r[2]||PAL[i%PAL.length]}"><div class="t"><span><i class="dot"></i>${r[0]}</span><b>${r[1]}${total?` · ${pct(r[1],total)} %`:''}</b></div><div class="trk"><div class="fill" data-w="${r[1]/total*100}"></div></div>${r[3]?`<small>${r[3]}</small>`:''}</div>`).join('');
 const grow=el=>el.querySelectorAll('.fill').forEach(f=>requestAnimationFrame(()=>f.style.width=f.dataset.w+'%'));
 
 /* funnel */
-const F=[['Respuestas al formulario',108,'Incluye 4 personas inscriptas dos veces','#7fb6df'],['Personas inscriptas',104,'Registros únicos','#3b8fc9'],['Personas admitidas',102,'2 solicitudes no admitidas','#0b6fa8'],['Iniciaron la cursada',69,'63 desde la inscripción y 6 incorporadas','#0a4f7d'],['Aprobaron el TFI',65,'94 % de quienes iniciaron','#003366']];
+const F=[['Respuestas al formulario',108,'Incluye 4 personas inscriptas dos veces','#7fb6df'],['Personas inscriptas',104,'Registros únicos','#3b8fc9'],['Personas admitidas',101,'3 solicitudes no admitidas','#0b6fa8'],['Iniciaron la cursada',68,'Primera cohorte de la Diplomatura','#0a4f7d'],['Aprobaron el TFI',65,'96 % de quienes iniciaron','#003366']];
 $('funnel').innerHTML=F.map(f=>`<div class="fstep"><div><div class="blk" style="background:${f[3]}" data-w="${f[1]/108*100}">${f[1]}</div></div><p><strong>${f[0]}</strong>${f[2]}</p></div>`).join('');
 
-/* institutions toggle */
-const INS=[['Hospital Regional Río Gallegos',37,24],['UNPA (UARG, San Julián, UACO)',25,8],['Otros hospitales de la provincia',16,13],['Centros de salud y otras',9,6],['Sin institución indicada',15,12]];
-const drawInst=k=>{const tot=k==='a'?102:63;$('inst').innerHTML=rowsHTML(INS.map(r=>[r[0],k==='a'?r[1]:r[2],0,k==='a'?`${r[2]} iniciaron (${pct(r[2],r[1])} %)`:'']),tot);grow($('inst'))};
+/* localities waffle */
+const LOC=[['Río Gallegos',41,'#0b4f8a'],['Caleta Olivia',7,'#0997b3'],['El Calafate',6,'#5aa0d6'],['Otras 7 localidades',13,'#9cc9ee']];
+{let k=0;$('loc').innerHTML='<div class="waffle" role="img" aria-label="'+LOC.map(l=>l[0]+' '+l[1]).join(', ')+'">'+LOC.flatMap((l,i)=>Array.from({length:l[1]},()=>`<i data-g="${i}" style="background:${l[2]};--d:${(k++)*14}ms"></i>`)).join('')+'</div><div class="legend">'+LOC.map((l,i)=>`<div class="lg" data-g="${i}"><i style="background:${l[2]}"></i>${l[0]}<b>${l[1]} · ${pct(l[1],67)} %</b></div>`).join('')+'</div>';
+ const cells=[...$('loc').querySelectorAll('.waffle i')];
+ $('loc').addEventListener('pointerover',e=>{const g=e.target.closest('[data-g]');cells.forEach(c=>c.style.opacity=!g||c.dataset.g===g.dataset.g?1:.18)});
+ $('loc').addEventListener('pointerleave',()=>cells.forEach(c=>c.style.opacity=1));}
 const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.k)});
-seg('segInst',drawInst);
 
 /* modules */
-$('mods').innerHTML=rowsHTML([['Módulos 1, 2 y 3',69],['Módulo 4 · Seguridad en el uso de fármacos',66],['Módulo 5 · Comunicación y liderazgo',65],['Módulo 6 · Infecciones y mejora continua',66],['Trabajo Final Integrador',65]],69);
+{const C=2*Math.PI*40;const MD=[['Módulos 1 a 3','Fundamentos, cultura y gestión de riesgos',68],['Módulo 4','Seguridad en el uso de fármacos',66],['Módulo 5','Comunicación y liderazgo',65],['Módulo 6','Infecciones y mejora continua',66],['TFI','Trabajo Final Integrador',65]];
+ $('mods').innerHTML='<div class="rings">'+MD.map(m=>{const len=m[2]/68*C;return `<div class="ring" title="${m[1]}"><svg viewBox="0 0 100 100" role="img" aria-label="${m[0]}: ${m[2]} de 68 aprobados, ${pct(m[2],68)} %"><circle r="40" cx="50" cy="50" fill="none" style="stroke:var(--track)" stroke-width="11"/><circle class="arc" r="40" cx="50" cy="50" fill="none" style="stroke:${m[2]===68?'var(--teal2)':'#0b6fa8'}" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 ${C}" data-d="${len} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="55" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="21" fill="currentColor">${pct(m[2],68)}%</text></svg><b>${m[0]}</b>${m[2]} de 68</div>`}).join('')+'</div>';}
 
 /* ages */
-const AG={c:[[7,19,30,11],67,'Mediana ≈ 43 años: 7 de cada 10 cursantes tienen entre 30 y 49 años.'],i:[[18,30,32,19],99,'Mediana ≈ 42 años entre las personas admitidas con dato.']};
-const drawAge=k=>{const [v,t,n]=AG[k];$('ages').innerHTML=v.map(x=>`<div class="col"><div class="b" data-h="${x/32*100}"><span>${pct(x,t)} %</span></div></div>`).join('');$('ageNote').textContent=n;requestAnimationFrame(()=>$('ages').querySelectorAll('.b').forEach(b=>b.style.height=b.dataset.h+'%'))};
+const AG={c:[[7,19,29,11],66,'Mediana ≈ 43 años: 7 de cada 10 cursantes tienen entre 30 y 49 años.'],i:[[18,30,31,19],98,'Mediana ≈ 42 años entre las personas admitidas con dato.']};
+const drawAge=k=>{const [v,t,n]=AG[k];const mx=Math.max(...v);$('ages').innerHTML=v.map(x=>`<div class="col${x===mx?' top':''}"><div class="b" data-h="${x/mx*86}" title="${x} personas"><span>${pct(x,t)} %</span><em>${x}</em></div></div>`).join('');$('ageNote').textContent=n;requestAnimationFrame(()=>requestAnimationFrame(()=>$('ages').querySelectorAll('.b').forEach(b=>b.style.height=b.dataset.h+'%')))};
 seg('segAge',drawAge);
 
 /* profile */
 $('prof').innerHTML=rowsHTML([['Enfermería',39],['Medicina',6],['Trabajo Social',6],['Otras disciplinas',13]],64);
 $('inst2').innerHTML=rowsHTML([['Hospital Regional Río Gallegos',29],['Otros hospitales provinciales',26],['UNPA',8],['Centros de salud, privadas y otras',8]],68);
-const LV=[['Grado',41,'#003366'],['Pregrado',11,'#0997b3'],['Estudiantes y sin dato',12,'#8ab4ed']];
-{let off=0;const C=2*Math.PI*70;const arcs=LV.map(l=>{const len=l[1]/64*C;const s=`<circle r="70" cx="95" cy="95" fill="none" stroke="${l[2]}" stroke-width="30" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 95 95)"/>`;off+=len;return s}).join('');
-$('lvl').innerHTML=`<svg viewBox="0 0 190 190" role="img" aria-label="64 % grado, 17 % pregrado, 19 % estudiantes y sin dato">${arcs}<text x="95" y="98" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="34" fill="currentColor">64 %</text><text x="95" y="122" text-anchor="middle" font-size="13" fill="currentColor">de grado</text></svg><div class="legend">${LV.map(l=>`<div class="lg"><i style="background:${l[2]}"></i>${l[0]}<b>${pct(l[1],64)} %</b></div>`).join('')}</div>`;}
-
+const LV=[['Grado',41,'#0b4f8a','de grado'],['Pregrado',11,'#0997b3','de pregrado'],['Estudiantes y sin dato',12,'#8ab4ed','estudiantes y sin dato']];
+{let off=0;const C=2*Math.PI*70;const arcs=LV.map((l,i)=>{const len=l[1]/64*C;const s=`<circle class="arc" data-i="${i}" r="70" cx="95" cy="95" fill="none" stroke="${l[2]}" stroke-width="30" stroke-dasharray="0 ${C}" data-d="${len-1.5} ${C-len+1.5}" stroke-dashoffset="${-off}" transform="rotate(-90 95 95)"/>`;off+=len;return s}).join('');
+$('lvl').innerHTML=`<svg viewBox="0 0 190 190" role="img" aria-label="64 % grado, 17 % pregrado, 19 % estudiantes y sin dato">${arcs}<text id="lvN" x="95" y="98" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="34" fill="currentColor">64 %</text><text id="lvL" x="95" y="122" text-anchor="middle" font-size="12" fill="currentColor">de grado</text></svg><div class="legend">${LV.map((l,i)=>`<div class="lg" data-i="${i}"><i style="background:${l[2]}"></i>${l[0]}<b>${pct(l[1],64)} %</b></div>`).join('')}</div>`;
+ const arcEls=[...$('lvl').querySelectorAll('.arc')];
+ const lv=i=>{const l=LV[i<0?0:i];$('lvN').textContent=pct(l[1],64)+' %';$('lvL').textContent=l[3];arcEls.forEach((a,j)=>a.style.opacity=i<0||j===i?1:.3)};
+ $('lvl').addEventListener('pointerover',e=>{const t=e.target.closest('[data-i]');if(t)lv(+t.dataset.i)});$('lvl').addEventListener('pointerleave',()=>lv(-1));}
 /* themes */
 const TH=[
  {n:'Comunicación y traspasos',v:23,e:10,o:7,s:6,tools:'SBAR, I-PASS, pases de guardia estructurados, TeamSTEPPS, listas de verificación para derivaciones.',why:'La información que se pierde al cambiar de turno o de servicio es una de las causas más frecuentes de eventos adversos evitables. Estandarizar el traspaso protege la continuidad del cuidado en guardias, terapias e internación.',meta:'Meta 2 · Comunicación efectiva'},
  {n:'Seguridad en la medicación',v:16,e:9,o:1,s:6,tools:'Doble verificación, medicamentos de alto riesgo y de aspecto o nombre parecido, conciliación, rotulado de preparaciones.',why:'La OMS atribuye a los medicamentos la mitad del daño prevenible en la atención. Enfermería, que administra la mayor parte de las dosis, eligió este eje en 9 de sus 22 trabajos.',meta:'Meta 3 · Medicamentos de alto riesgo'},
  {n:'Infecciones asociadas al cuidado',v:6,e:3,o:3,s:0,tools:'Higiene de manos en los cinco momentos, bundles de catéteres, aislamiento y vigilancia de indicadores.',why:'Las infecciones asociadas al cuidado prolongan la internación, aumentan la resistencia antimicrobiana y la mortalidad. Su prevención es una de las intervenciones más costo-efectivas del hospital.',meta:'Meta 5 · Reducir infecciones'},
  {n:'Identificación, caídas y entorno',v:7,e:0,o:6,s:1,tools:'Pulseras y doble identificador, escalas de riesgo de caídas, relevamiento de riesgos del entorno y del trabajo.',why:'Identificar mal a un paciente arrastra errores a cada práctica posterior; una caída suma lesiones y días de internación. Fueron temas elegidos sobre todo por otras disciplinas, como higiene y seguridad y trabajo social.',meta:'Metas 1 y 6 · Identificación y caídas'}];
-const drawTh=i=>{const t=TH[i];$('themes').querySelectorAll('.th').forEach((b,j)=>b.classList.toggle('on',j===i));const seg3=[[t.e,'#003366','Enfermería'],[t.o,'#0997b3','Otras profesiones'],[t.s,'#8ab4ed','Sin dato']].filter(x=>x[0]);
+const drawTh=i=>{const t=TH[i];$('themes').querySelectorAll('.th').forEach((b,j)=>b.classList.toggle('on',j===i));const seg3=[[t.e,'#003366','Enfermería'],[t.o,'#0997b3','Otras profesiones'],[t.s,'#8ab4ed','No declarada']].filter(x=>x[0]);
  $('thDetail').innerHTML=`<h3>${t.n}</h3><p class="note" style="margin-top:0">${t.meta}</p><span class="big">${t.v}</span> <span>trabajos · ${pct(t.v,52)} % del total</span>
  <p style="margin-top:14px;font-weight:600">Profesión de quienes lo eligieron</p><div class="stack">${seg3.map(x=>`<div style="flex-grow:${x[0]};background:${x[1]}" title="${x[2]}">${x[0]}</div>`).join('')}</div>
  <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px">${seg3.map(x=>`<span class="lg"><i style="background:${x[1]}"></i>${x[2]}</span>`).join('')}</div>
@@ -383,9 +423,11 @@ drawTeam();
 /* reveal & animate on view */
 const done=new Set();
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');
- if(!done.has(el)){done.add(el);el.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');el.querySelectorAll('.blk').forEach(f=>f.style.width=f.dataset.w+'%');if(el.querySelector('#ages'))drawAge('c')}}),{threshold:.15});
+ if(!done.has(el)){done.add(el);el.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');el.querySelectorAll('.blk').forEach(f=>f.style.width=f.dataset.w+'%');el.querySelectorAll('.arc').forEach(a=>a.setAttribute('stroke-dasharray',a.dataset.d));if(el.querySelector('#ages'))drawAge('c')}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-drawInst('a');
+
+/* KPI count-up */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.kpi b').forEach(b=>{const m=b.textContent.match(/(\d+)(.*)/);const n=+m[1],suf=m[2],t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1500,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 
 /* nav: scrollspy + progress */
 const links=[...document.querySelectorAll('#nav a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
@@ -395,43 +437,86 @@ const goHash=()=>{const h=location.hash.slice(1);if(h&&document.getElementById(h
 addEventListener('hashchange',goHash);
 
 /* 3D tower */
-const D=[[108,'Respuestas'],[104,'Inscriptos'],[102,'Admitidos'],[69,'Iniciaron'],[65,'Aprobaron TFI'],[52,'Proyectos']];
+const D=[[108,'Respuestas'],[104,'Inscriptos'],[101,'Admitidos'],[68,'Iniciaron'],[65,'Aprobaron TFI'],[52,'Proyectos']];
 const stage=$('stage'),cv=$('cv'),tags=$('tags');
-let hi=-1;
+let hi=-1,hov=-1;
+const setHi=i=>{hi=i;$('kpis').querySelectorAll('.kpi').forEach(k=>k.classList.toggle('on',+k.dataset.i===hi))};
+$('kpis').addEventListener('click',e=>{const b=e.target.closest('.kpi');if(!b)return;const i=+b.dataset.i;setHi(hi===i?-1:i)});
+$('kpis').addEventListener('pointerover',e=>{const b=e.target.closest('.kpi');hov=b?+b.dataset.i:-1});
+$('kpis').addEventListener('pointerleave',()=>{hov=-1});
 const fallback=()=>{stage.innerHTML='<div class="fallback">'+D.map(d=>`<div style="height:${d[0]/108*100}%">${d[0]}<br><small style="font:600 11px var(--sans)">${d[1]}</small></div>`).join('')+'</div>'};
 let ok=false;
 try{ok=!!window.THREE&&!!document.createElement('canvas').getContext('webgl')}catch(e){ok=false}
 if(!ok)fallback();else{
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
- const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(38,1,.1,200);
- S.add(new THREE.AmbientLight(0x9fc4ff,.65));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(8,14,10);S.add(dl);const pl=new THREE.PointLight(0x22d3ee,1.2,40);pl.position.set(-6,6,-4);S.add(pl);
+ R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const S=new THREE.Scene();S.fog=new THREE.Fog(0x05305c,38,70);
+ const cam=new THREE.PerspectiveCamera(36,1,.1,200);
+ S.add(new THREE.HemisphereLight(0xcfeaff,0x041d3a,.55));
+ const dl=new THREE.DirectionalLight(0xffffff,.85);dl.position.set(9,18,8);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);
+ Object.assign(dl.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:1,far:50});dl.shadow.radius=4;S.add(dl);
+ const pl=new THREE.PointLight(0x22d3ee,1.1,30);pl.position.set(0,10,0);S.add(pl);
  const G=new THREE.Group();S.add(G);
- const base=new THREE.Mesh(new THREE.CylinderGeometry(9.2,9.6,.5,64),new THREE.MeshStandardMaterial({color:0x0a3f73,metalness:.3,roughness:.5}));base.position.y=-.25;G.add(base);
- const ring=new THREE.Mesh(new THREE.TorusGeometry(10.2,.07,8,120),new THREE.MeshBasicMaterial({color:0x22d3ee}));ring.rotation.x=Math.PI/2;G.add(ring);
- const ring2=new THREE.Mesh(new THREE.TorusGeometry(7.4,.04,8,100),new THREE.MeshBasicMaterial({color:0x6fddef,transparent:true,opacity:.6}));ring2.rotation.x=Math.PI/2;ring2.position.y=6.5;G.add(ring2);
- const cols=['#7fb6df','#5aa0d6','#3b8fc9','#0b7fa8','#0997b3','#22d3ee'];
- const bars=D.map((d,i)=>{const h=d[0]/108*8.5;const a=i/D.length*Math.PI*2;const m=new THREE.Mesh(new THREE.BoxGeometry(1.7,h,1.7),new THREE.MeshStandardMaterial({color:cols[i],metalness:.25,roughness:.35,emissive:0x000000}));m.position.set(Math.cos(a)*5.6,h/2,Math.sin(a)*5.6);m.userData={h};G.add(m);
-  const cap=new THREE.Mesh(new THREE.BoxGeometry(1.8,.12,1.8),new THREE.MeshBasicMaterial({color:0xffffff}));cap.position.set(m.position.x,h+.06,m.position.z);G.add(cap);return m});
- /* institutional cross at the center */
- const cm=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.1,roughness:.3,emissive:0x0d7a91,emissiveIntensity:.25});
- const cross=new THREE.Group();const c1=new THREE.Mesh(new THREE.BoxGeometry(.9,3,.9),cm),c2=new THREE.Mesh(new THREE.BoxGeometry(3,.9,.9),cm);cross.add(c1,c2);cross.position.y=3.2;G.add(cross);
+ /* platform */
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(9.8,10.2,.7,96),new THREE.MeshStandardMaterial({color:0x0a3f73,metalness:.4,roughness:.4}));base.position.y=-.36;base.receiveShadow=true;G.add(base);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(9.8,96),new THREE.MeshStandardMaterial({color:0x06284d,metalness:.3,roughness:.75}));floor.rotation.x=-Math.PI/2;floor.position.y=.002;floor.receiveShadow=true;G.add(floor);
+ const grid=new THREE.PolarGridHelper(9.5,12,5,96,0x3cc8e4,0x2a7fb8);grid.position.y=.02;grid.material.transparent=true;grid.material.opacity=.4;G.add(grid);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(10.4,.09,12,180),new THREE.MeshBasicMaterial({color:0x22d3ee}));ring.rotation.x=Math.PI/2;G.add(ring);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(2.6,.05,8,120),new THREE.MeshBasicMaterial({color:0x6fddef,transparent:true,opacity:.75}));halo.rotation.x=Math.PI/2;halo.position.y=.05;G.add(halo);
+ /* columns on a rising arc */
+ const cols=[0x9cc9ee,0x6aaee0,0x3b8fc9,0x0b6fa8,0x0997b3,0x22d3ee];
+ const N=D.length,RAD=6.3,A0=-Math.PI*.2,SPAN=Math.PI*1.6;
+ const bars=D.map((d,i)=>{const h=d[0]/108*9.5;const a=A0+i/(N-1)*SPAN;
+  const g=new THREE.CylinderGeometry(1,1,h,56,1);g.translate(0,h/2,0);
+  const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:cols[i],metalness:.12,roughness:.2,clearcoat:1,clearcoatRoughness:.12,emissive:cols[i],emissiveIntensity:.15}));
+  m.position.set(Math.cos(a)*RAD,0,Math.sin(a)*RAD);m.castShadow=true;m.receiveShadow=true;
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.12,56),new THREE.MeshBasicMaterial({color:0xeafcff}));cap.position.y=h+.06;m.add(cap);m.userData={h,i,cap};
+  const foot=new THREE.Mesh(new THREE.RingGeometry(1.2,1.42,56),new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:.5,side:THREE.DoubleSide}));foot.rotation.x=-Math.PI/2;foot.position.y=.03;m.add(foot);
+  m.scale.y=rm?1:.001;G.add(m);return m});
+ /* path linking the tops: the cohort journey */
+ const curve=new THREE.CatmullRomCurve3(bars.map(b=>new THREE.Vector3(b.position.x,b.userData.h+1,b.position.z)));
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,240,.075,10,false),new THREE.MeshBasicMaterial({color:0x8fe9f8}));
+ const tubeN=tube.geometry.index.count;tube.geometry.setDrawRange(0,rm?tubeN:0);G.add(tube);
+ const dot=new THREE.Mesh(new THREE.SphereGeometry(.24,24,24),new THREE.MeshBasicMaterial({color:0xffffff}));dot.visible=false;G.add(dot);
+ /* central cross */
+ const cm=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.1,roughness:.25,emissive:0x0d7a91,emissiveIntensity:.35});
+ const cross=new THREE.Group();cross.add(new THREE.Mesh(new THREE.BoxGeometry(.9,3,.9),cm),new THREE.Mesh(new THREE.BoxGeometry(3,.9,.9),cm));cross.children.forEach(c=>c.castShadow=true);cross.position.y=3.4;G.add(cross);
+ /* floating particles */
+ const pn=320,pp=new Float32Array(pn*3);for(let i=0;i<pn;i++){const r=11+Math.random()*10,t=Math.random()*Math.PI*2;pp[i*3]=Math.cos(t)*r;pp[i*3+1]=Math.random()*17-2;pp[i*3+2]=Math.sin(t)*r}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+ const stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9fe8f5,size:.1,transparent:true,opacity:.65,depthWrite:false}));S.add(stars);
  tags.innerHTML=D.map(d=>`<div class="tg"><b>${d[0]}</b>${d[1]}</div>`).join('');const tg=[...tags.children];
- let rot=.6,tilt=.42,vel=.0025,drag=false,px=0,py=0;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)vel=0;
- cv.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
- cv.addEventListener('pointermove',e=>{if(!drag)return;rot+=(e.clientX-px)*.008;tilt=Math.max(.15,Math.min(1.1,tilt+(e.clientY-py)*.004));px=e.clientX;py=e.clientY});
- const up=()=>{drag=false;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ /* interaction */
+ let rot=2.83,tilt=.44,vel=rm?0:.002,drag=false,moved=0,px=0,py=0,hov3=-1;
+ const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+ const pick=e=>{const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(bars,false)[0];return h?h.object.userData.i:-1};
+ cv.addEventListener('pointerdown',e=>{drag=true;moved=0;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+ cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);rot+=dx*.008;tilt=Math.max(.18,Math.min(1.1,tilt+dy*.004));px=e.clientX;py=e.clientY}else{hov3=pick(e);cv.style.cursor=hov3>=0?'pointer':'grab'}});
+ cv.addEventListener('pointerup',e=>{if(drag&&moved<6){const i=pick(e);setHi(i===hi?-1:i)}drag=false;cv.style.cursor='grab'});
+ cv.addEventListener('pointercancel',()=>{drag=false});cv.addEventListener('pointerleave',()=>{hov3=-1});
  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
- const ro3=new ResizeObserver(size);ro3.observe(stage);size();
- const v=new THREE.Vector3();let t0=0;
- const loop=t=>{if(!drag)rot+=vel;const dist=32;cam.position.set(Math.sin(rot)*dist*Math.cos(tilt),dist*Math.sin(tilt)+2,Math.cos(rot)*dist*Math.cos(tilt));cam.lookAt(0,3.4,0);
-  cross.rotation.y=t*.0008;ring2.position.y=6.5+Math.sin(t*.0012)*.4;
-  bars.forEach((b,i)=>{const on=i===hi;b.material.emissive.setHex(on?0x0db8d6:0x000000);b.material.emissiveIntensity=on?.55:0;b.scale.x=b.scale.z=on?1.12:1});
-  R.render(S,cam);const w=stage.clientWidth,h=stage.clientHeight;
-  bars.forEach((b,i)=>{v.set(b.position.x,b.userData.h+.4,b.position.z).project(cam);const el=tg[i];el.style.left=((v.x+1)/2*w)+'px';el.style.top=((1-v.y)/2*h)+'px';const far=cam.position.distanceTo(b.position)>cam.position.length();el.style.opacity=hi===i?1:hi>=0?.3:far?.45:1;el.style.zIndex=Math.round((1-v.z)*1000)});
-  requestAnimationFrame(loop)};
+ new ResizeObserver(size).observe(stage);size();
+ let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(stage);
+ const v=new THREE.Vector3(),T0=performance.now(),ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+ const frame=t=>{const s=(t-T0)/1000;
+  if(!drag)rot+=vel;
+  const intro=rm?1:ease(s/1.8),dist=(45-9*intro)*Math.max(1,1.15/cam.aspect);
+  cam.position.set(Math.sin(rot)*dist*Math.cos(tilt),dist*Math.sin(tilt)+2,Math.cos(rot)*dist*Math.cos(tilt));cam.lookAt(0,3.9,0);S.fog.near=dist+4;S.fog.far=dist+38;
+  const act=hov3>=0?hov3:hov>=0?hov:hi;
+  bars.forEach((b,i)=>{if(!rm)b.scale.y=Math.max(.001,ease((s-.3-i*.15)/1.1));const on=i===act,k=on?1.12:1;b.scale.x+=(k-b.scale.x)*.15;b.scale.z=b.scale.x;b.material.emissiveIntensity+=((on?.6:.15)-b.material.emissiveIntensity)*.15;b.userData.cap.visible=b.scale.y>.04});
+  const pr=rm?1:ease((s-1.4)/1.3);tube.geometry.setDrawRange(0,Math.floor(tubeN*pr/3)*3);
+  if(pr>=1){dot.visible=true;curve.getPointAt((s*.11)%1,dot.position)}
+  cross.rotation.y=s*.6;cm.emissiveIntensity=.3+Math.sin(s*2)*.15;halo.scale.setScalar(1+Math.sin(s*1.6)*.07);stars.rotation.y=s*.02;
+  R.render(S,cam);
+  const w=stage.clientWidth,h=stage.clientHeight;
+  bars.forEach((b,i)=>{v.set(b.position.x,b.userData.h*b.scale.y+.5,b.position.z).project(cam);const el=tg[i];el.style.left=((v.x+1)/2*w)+'px';el.style.top=((1-v.y)/2*h)+'px';
+   const far=cam.position.distanceTo(b.position)>cam.position.length();el.classList.toggle('on',act===i);
+   el.style.opacity=b.scale.y<.97?0:act===i?1:act>=0?.3:far?.5:1;el.style.zIndex=act===i?2000:Math.round((1-v.z)*1000)})};
+ const loop=t=>{requestAnimationFrame(loop);if(vis)frame(t)};
  requestAnimationFrame(loop);
- $('kpis').addEventListener('click',e=>{const b=e.target.closest('.kpi');if(!b)return;const i=+b.dataset.i;hi=hi===i?-1:i;$('kpis').querySelectorAll('.kpi').forEach(k=>k.classList.toggle('on',+k.dataset.i===hi))});
 }
+
 goHash();
 }
 </script>
