@@ -214,7 +214,7 @@ footer img{width:72px;height:72px;border-radius:50%;background:#fff}
 <section id="perfil">
  <div class="wrap">
   <div class="head rv"><h2>Un aula interdisciplinaria, con Enfermería como columna vertebral</h2>
-   <p>Profesión y nivel de formación de 64 de 69 cursantes con dato documentado, e institución de 67 cursantes (respuesta múltiple).</p></div>
+   <p>Profesión y nivel de formación de 64 de 69 cursantes con dato documentado, e institución de 68 cursantes (respuesta múltiple).</p></div>
   <div class="grid3">
    <div class="card rv"><h3>Profesión</h3><div id="prof"></div><p class="note">Otras disciplinas: bioquímica, laboratorio, higiene y seguridad, kinesiología, fonoaudiología, nutrición, instrumentación y gestión social.</p></div>
    <div class="card rv"><h3>Nivel de formación</h3><div class="donut" id="lvl"></div></div>
@@ -278,7 +278,7 @@ footer img{width:72px;height:72px;border-radius:50%;background:#fff}
     <li><b>Fuentes:</b> planilla de seguimiento (diciembre 2026), formulario de inscripción, legajos de alumnos incorporados y los Trabajos Finales presentados.</li>
     <li><b>Inscripción:</b> 108 respuestas, 104 personas únicas y 102 admitidas; se excluyeron las solicitudes no admitidas.</li>
     <li><b>Edad:</b> estimada a partir del número de documento (margen de ± 2 años).</li>
-    <li><b>Profesión y nivel:</b> tomados del título adjunto, de la carátula del TFI y de la revisión de la coordinación (17/12/2026); hay dato para 64 de 69 cursantes. Institución: inscripción o, si faltaba, TFI; 67 con dato.</li></ul></div>
+    <li><b>Profesión y nivel:</b> tomados del título adjunto, de la carátula del TFI y de la revisión de la coordinación (17/12/2026); hay dato para 64 de 69 cursantes. Institución: inscripción o, si faltaba, TFI; 68 con dato.</li></ul></div>
    <div class="card rv"><ul class="ul">
     <li><b>Trabajos finales:</b> 52 únicos tras depurar duplicados; temática asignada por título y objetivo.</li>
     <li><b>Privacidad:</b> sólo datos agregados de cursantes, sin nombres, documentos ni correos. Las categorías con menos de 5 casos se agrupan.</li>
@@ -323,7 +323,7 @@ seg('segAge',drawAge);
 
 /* profile */
 $('prof').innerHTML=rowsHTML([['Enfermería',39],['Medicina',6],['Trabajo Social',6],['Otras disciplinas',13]],64);
-$('inst2').innerHTML=rowsHTML([['Hospital Regional Río Gallegos',28],['Otros hospitales provinciales',26],['UNPA',8],['Centros de salud, privadas y otras',8]],67);
+$('inst2').innerHTML=rowsHTML([['Hospital Regional Río Gallegos',29],['Otros hospitales provinciales',26],['UNPA',8],['Centros de salud, privadas y otras',8]],68);
 const LV=[['Grado',41,'#003366'],['Pregrado',11,'#0997b3'],['Estudiantes y sin dato',12,'#8ab4ed']];
 {let off=0;const C=2*Math.PI*70;const arcs=LV.map(l=>{const len=l[1]/64*C;const s=`<circle r="70" cx="95" cy="95" fill="none" stroke="${l[2]}" stroke-width="30" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 95 95)"/>`;off+=len;return s}).join('');
 $('lvl').innerHTML=`<svg viewBox="0 0 190 190" role="img" aria-label="64 % grado, 17 % pregrado, 19 % estudiantes y sin dato">${arcs}<text x="95" y="98" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="34" fill="currentColor">64 %</text><text x="95" y="122" text-anchor="middle" font-size="13" fill="currentColor">de grado</text></svg><div class="legend">${LV.map(l=>`<div class="lg"><i style="background:${l[2]}"></i>${l[0]}<b>${pct(l[1],64)} %</b></div>`).join('')}</div>`;}
